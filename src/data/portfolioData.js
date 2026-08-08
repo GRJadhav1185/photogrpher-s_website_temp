@@ -1,0 +1,26 @@
+// Re-export from the single centralized siteConfig.js data layer
+export {
+  siteConfig,
+  brand,
+  contact,
+  navLinks,
+  heroSlides,
+  services,
+  gallery,
+  films,
+  aboutStats,
+  about,
+  testimonials,
+  blogPosts,
+  faqs,
+  footerLocations,
+  newsletter,
+  HERO_SLIDES,
+  SERVICES,
+  GALLERY_ITEMS,
+  FILMS,
+  TESTIMONIALS,
+  STUDIO_STATS,
+  BLOG_POSTS,
+  FAQS
+} from '../siteConfig';
