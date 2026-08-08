@@ -3,16 +3,16 @@
 
 export const siteConfig = {
   brand: {
-    name: "LUMIÈRE",
-    fullName: "Lumière Studios & Cinema",
+    name: "GURPhoto",
+    fullName: "GURPhoto & Cinema",
     tagline: "Fine Art Wedding & Editorial Photography",
-    subtitle: "Studios & Cinema",
-    fullSubtitle: "Studios & Fine Art Cinema",
+    subtitle: "GURPhoto & Cinema",
+    fullSubtitle: "GURPhoto & Cinema",
     mission: "Artisanal wedding, reception, pre-wedding, and baby photography. Creating emotional, timeless heirlooms preserved across generations.",
-    logoText: "LUMIÈRE",
-    logoSubtext: "Studios & Cinema",
+    logoText: "GURPhoto",
+    logoSubtext: "GURPhoto & Cinema",
     availabilityNotice: "Available for 2025–2026 dates",
-    copyright: "© 2025–2026 Lumière Studios LLC. All Rights Reserved.",
+    copyright: "© 2025–2026 GURPhoto Studios LLC. All Rights Reserved.",
     colors: {
       terracotta: '#C86D51',
       terracottaHover: '#B85D43',
