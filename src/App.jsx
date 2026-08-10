@@ -17,6 +17,27 @@ import Toast from './components/Toast';
 import { films, gallery } from './siteConfig';
 
 export default function App() {
+  // Theme State (Dark Mode default with localStorage persistence)
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   // Modal & Interactive States
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [selectedBookingService, setSelectedBookingService] = useState('Weddings');
@@ -113,11 +134,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-sand-50 text-charcoal-800 flex flex-col relative selection:bg-terracotta-500 selection:text-white">
+    <div className="min-h-screen bg-sand-50 dark:bg-obsidian text-charcoal-900 dark:text-charcoal-100 flex flex-col relative selection:bg-gold-500 selection:text-black transition-colors duration-300">
       {/* Sticky Top Navigation Bar */}
       <Navbar
         onOpenBooking={() => handleOpenBooking('General Enquiry')}
         activeSection={activeSection}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {/* Main Single-Page Content */}

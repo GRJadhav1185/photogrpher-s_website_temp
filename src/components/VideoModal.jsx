@@ -83,18 +83,18 @@ export default function VideoModal({ film, onClose }) {
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Modal Container */}
-      <div className="relative z-10 w-full max-w-5xl bg-charcoal-900 rounded-2xl overflow-hidden border border-white/10 shadow-2xl flex flex-col">
+      <div className="relative z-10 w-full max-w-5xl bg-obsidian-300 rounded-2xl overflow-hidden border border-white/10 shadow-2xl flex flex-col">
         {/* Modal Top Bar */}
-        <div className="p-4 sm:p-5 bg-charcoal-950/80 border-b border-white/10 flex items-center justify-between text-white">
+        <div className="p-4 sm:p-5 bg-obsidian-400/90 border-b border-white/10 flex items-center justify-between text-white">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-terracotta-500/20 text-terracotta-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center">
               <Film className="w-4 h-4" />
             </div>
             <div>
               <h3 className="font-serif text-lg sm:text-xl font-light text-white leading-tight">
                 {film.title}
               </h3>
-              <p className="text-white/60 text-xs font-mono">
+              <p className="text-charcoal-400 text-xs font-mono">
                 {film.couple} • {film.location}
               </p>
             </div>
@@ -103,7 +103,7 @@ export default function VideoModal({ film, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-full bg-white/10 hover:bg-terracotta-500 text-white transition-all transform hover:scale-105 active:scale-95"
+            className="p-2 rounded-full bg-white/10 hover:bg-gold-500 hover:text-black text-white transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
             title="Close Video (Esc)"
           >
             <X className="w-5 h-5" />
@@ -129,10 +129,10 @@ export default function VideoModal({ film, onClose }) {
             <button
               type="button"
               onClick={togglePlay}
-              className="absolute inset-0 m-auto w-20 h-20 rounded-full bg-terracotta-500/90 text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-200"
+              className="absolute inset-0 m-auto w-20 h-20 rounded-full bg-gold-500 text-black flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer"
               aria-label="Play Video"
             >
-              <Play className="w-8 h-8 fill-white ml-1" />
+              <Play className="w-8 h-8 fill-current ml-1" />
             </button>
           )}
 
@@ -145,7 +145,7 @@ export default function VideoModal({ film, onClose }) {
               max="100"
               value={progress}
               onChange={handleSeek}
-              className="w-full h-1 bg-white/30 rounded-lg appearance-none cursor-pointer accent-terracotta-500"
+              className="w-full h-1 bg-white/30 rounded-lg appearance-none cursor-pointer accent-gold-500"
             />
 
             <div className="flex items-center justify-between text-white text-xs pt-1">
@@ -153,7 +153,7 @@ export default function VideoModal({ film, onClose }) {
                 <button
                   type="button"
                   onClick={togglePlay}
-                  className="hover:text-terracotta-400 transition-colors"
+                  className="hover:text-gold-400 transition-colors cursor-pointer"
                 >
                   {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
                 </button>
@@ -161,7 +161,7 @@ export default function VideoModal({ film, onClose }) {
                 <button
                   type="button"
                   onClick={toggleMute}
-                  className="hover:text-terracotta-400 transition-colors"
+                  className="hover:text-gold-400 transition-colors cursor-pointer"
                 >
                   {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                 </button>
@@ -178,7 +178,7 @@ export default function VideoModal({ film, onClose }) {
                 <button
                   type="button"
                   onClick={toggleFullscreen}
-                  className="hover:text-terracotta-400 transition-colors"
+                  className="hover:text-gold-400 transition-colors cursor-pointer"
                 >
                   <Maximize className="w-4 h-4" />
                 </button>
@@ -188,12 +188,12 @@ export default function VideoModal({ film, onClose }) {
         </div>
 
         {/* Video Story Footer */}
-        <div className="p-4 sm:p-5 bg-charcoal-950 text-white/80 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10">
-          <p className="font-light text-white/70 max-w-xl">
+        <div className="p-4 sm:p-5 bg-obsidian-400 text-white/80 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10">
+          <p className="font-light text-charcoal-300 max-w-xl">
             {film.description}
           </p>
-          <div className="flex items-center gap-2 text-terracotta-300 text-xs font-mono">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-2 text-gold-300 text-xs font-mono">
+            <Sparkles className="w-3.5 h-3.5 text-gold-400" />
             <span>Soundtrack: {film.music || 'Bespoke Cinematic Score'}</span>
           </div>
         </div>
@@ -201,3 +201,4 @@ export default function VideoModal({ film, onClose }) {
     </div>
   );
 }
+
